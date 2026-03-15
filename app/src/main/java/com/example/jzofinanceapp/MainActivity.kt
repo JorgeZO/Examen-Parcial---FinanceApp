@@ -217,7 +217,11 @@ fun HomeScreen() {
             Transaction("Coffee Shop", "Food & Drinks", 5.75, "8:00 AM", Icons.Default.ShoppingCart),
             Transaction("Electronics Store", "Electronics", 299.99, "Yesterday", Icons.Default.ShoppingCart),
             Transaction("Bookstore", "Books", 22.50, "Yesterday", Icons.Default.ShoppingCart),
-            Transaction("Restaurant", "Dining", 15.00, "Monday", Icons.Default.ShoppingCart)
+            Transaction("Restaurant", "Dining", 15.00, "Monday", Icons.Default.ShoppingCart),
+            Transaction("Pharmacy", "Groceries", 12.30, "Sunday", Icons.Default.ShoppingCart),
+            Transaction("Uber", "Fuel", 18.75, "Saturday", Icons.Default.ShoppingCart),
+            Transaction("Netflix", "Electronics", 15.99, "Friday", Icons.Default.ShoppingCart),
+            Transaction("Pizza Place", "Food & Drinks", 23.50, "Friday", Icons.Default.ShoppingCart)
         )
 
         LazyColumn(
