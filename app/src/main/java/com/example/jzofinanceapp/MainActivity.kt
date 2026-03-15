@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -52,23 +51,41 @@ fun HomeScreen() {
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Header con saludo y menu hamburguesa
+        // Header con avatar, saludo y menu hamburguesa
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
-                Text(
-                    text = "Hola ${usuario.nombre}",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "Bienvenido de vuelta",
-                    fontSize = 14.sp,
-                    color = Color.Gray
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // Avatar circular
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFE0D6CC)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = "Avatar",
+                        modifier = Modifier.size(28.dp),
+                        tint = Color(0xFF5D4E37)
+                    )
+                }
+                Spacer(modifier = Modifier.width(10.dp))
+                Column {
+                    Text(
+                        text = "Hola ${usuario.nombre}",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Bienvenido",
+                        fontSize = 14.sp,
+                        color = Color.Gray
+                    )
+                }
             }
             IconButton(onClick = {}) {
                 Icon(
@@ -79,24 +96,100 @@ fun HomeScreen() {
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Tarjetas resumen
-        val tarjetas = listOf(
-            SummaryCard("Actividad Semanal", "$12,500", Color(0xFF4285F4)),
-            SummaryCard("Ventas Totales", "$45,300", Color(0xFF34A853)),
-            SummaryCard("Ganancias Totales", "$18,200", Color(0xFFFF8C00))
-        )
-
-        LazyRow(
+        // Tarjetas resumen: 1 grande izquierda + 2 chicas derecha
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(220.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(tarjetas) { tarjeta ->
-                SummaryCardItem(tarjeta)
+            // Tarjeta grande - Actividad de la Semana
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color(0xFFE8F5E9)),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        imageVector = Icons.Default.Face,
+                        contentDescription = "Actividad",
+                        modifier = Modifier.size(32.dp)
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "Actividad",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp
+                    )
+                    Text(
+                        text = "de la Semana",
+                        color = Color.Gray,
+                        fontSize = 13.sp
+                    )
+                }
+            }
+
+            // Columna derecha con 2 tarjetas
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Tarjeta Ventas
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xFFF5E6D3)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "Ventas",
+                            color = Color.Gray,
+                            fontSize = 14.sp
+                        )
+                        Text(
+                            text = "$280.99",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp
+                        )
+                    }
+                }
+
+                // Tarjeta Ganancias
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xFFE8E0F0)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "Ganancias",
+                            color = Color.Gray,
+                            fontSize = 14.sp
+                        )
+                        Text(
+                            text = "$280.99",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp
+                        )
+                    }
+                }
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Encabezado de transacciones
         Row(
@@ -106,29 +199,29 @@ fun HomeScreen() {
         ) {
             Text(
                 text = "Transactions",
-                fontSize = 18.sp,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
             TextButton(onClick = {}) {
                 Text(
                     text = "See All",
-                    color = Color(0xFF4285F4)
+                    color = Color.Gray
                 )
             }
         }
 
         // Lista de transacciones con LazyColumn
         val transacciones = listOf(
-            Transaction("Walmart", "Groceries", -45.50, "10:30 AM", Icons.Default.ShoppingCart),
-            Transaction("Shell", "Fuel", -35.00, "09:15 AM", Icons.Default.Place),
-            Transaction("Starbucks", "Food & Drinks", -8.75, "08:00 AM", Icons.Default.Star),
-            Transaction("Amazon", "Electronics", -299.99, "Yesterday", Icons.Default.Phone),
-            Transaction("Barnes & Noble", "Books", -22.50, "Yesterday", Icons.Default.Face),
-            Transaction("Refund - Restaurant", "Dining", 15.00, "Monday", Icons.Default.Favorite)
+            Transaction("Supermarket", "Groceries", 45.99, "10:30 AM", Icons.Default.ShoppingCart),
+            Transaction("Gas Station", "Fuel", -30.50, "12:15 PM", Icons.Default.ShoppingCart),
+            Transaction("Coffee Shop", "Food & Drinks", 5.75, "8:00 AM", Icons.Default.ShoppingCart),
+            Transaction("Electronics Store", "Electronics", 299.99, "Yesterday", Icons.Default.ShoppingCart),
+            Transaction("Bookstore", "Books", 22.50, "Yesterday", Icons.Default.ShoppingCart),
+            Transaction("Restaurant", "Dining", 15.00, "Monday", Icons.Default.ShoppingCart)
         )
 
         LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(transacciones) { transaccion ->
                 TransactionItem(transaccion)
@@ -137,100 +230,67 @@ fun HomeScreen() {
     }
 }
 
-// Composable para cada tarjeta resumen
-@Composable
-fun SummaryCardItem(tarjeta: SummaryCard) {
-    Card(
-        modifier = Modifier
-            .width(180.dp)
-            .height(100.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = tarjeta.color)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = tarjeta.titulo,
-                color = Color.White,
-                fontSize = 13.sp
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = tarjeta.monto,
-                color = Color.White,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-    }
-}
-
 // Composable para cada transaccion
 @Composable
 fun TransactionItem(transaccion: Transaction) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
+        // Icono circular negro con carrito blanco
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(Color(0xFF2C2C2C)),
+            contentAlignment = Alignment.Center
         ) {
-            // Icono de categoria en circulo
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFFE8EAF6)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = transaccion.icono,
-                    contentDescription = transaccion.categoria,
-                    tint = Color(0xFF3F51B5),
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+            Icon(
+                imageVector = transaccion.icono,
+                contentDescription = transaccion.categoria,
+                tint = Color.White,
+                modifier = Modifier.size(24.dp)
+            )
+        }
 
-            Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
-            // Nombre y categoria
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = transaccion.nombre,
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 15.sp
-                )
-                Text(
-                    text = transaccion.categoria,
-                    color = Color.Gray,
-                    fontSize = 12.sp
-                )
-            }
+        // Nombre y categoria
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = transaccion.nombre,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp
+            )
+            Text(
+                text = transaccion.categoria,
+                color = Color.Gray,
+                fontSize = 13.sp
+            )
+        }
 
-            // Monto y hora
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = if (transaccion.monto >= 0) "+$${String.format("%.2f", transaccion.monto)}"
-                           else "-$${String.format("%.2f", -transaccion.monto)}",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                    color = if (transaccion.monto >= 0) Color(0xFF34A853) else Color(0xFFEA4335)
-                )
-                Text(
-                    text = transaccion.hora,
-                    color = Color.Gray,
-                    fontSize = 12.sp
-                )
-            }
+        // Monto y hora
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = "$${String.format("%.2f", transaccion.monto)}",
+                fontWeight = FontWeight.Medium,
+                fontSize = 15.sp
+            )
+            Text(
+                text = transaccion.hora,
+                color = Color.Gray,
+                fontSize = 13.sp
+            )
         }
     }
+
+    // Linea divisora
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 60.dp),
+        color = Color(0xFFE0E0E0)
+    )
 }
 
 @Preview(showSystemUi = true)
